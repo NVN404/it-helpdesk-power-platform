@@ -1,0 +1,28 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-web-part-manifest.schema.json",
+  "id": "e4f2c901-73ab-4e82-9a11-3d44f08a1901",
+  "alias": "OpenTicketsByPriorityWebPart",
+  "componentType": "WebPart",
+  "version": "*",
+  "manifestVersion": 2,
+  "requiresCustomScript": false,
+  "supportedHosts": ["SharePointWebPart", "TeamsPersonalApp", "TeamsTab"],
+  "supportsThemeVariants": true,
+  "preconfiguredEntries": [
+    {
+      "groupId": "5c03119e-3074-46fd-976b-c60198311f70",
+      "group": { "default": "IT Operations" },
+      "title": { "default": "Open Tickets by Priority" },
+      "description": {
+        "default": "Displays open IT Helpdesk tickets from Dataverse grouped by priority with SLA indicators."
+      },
+      "officeFabricIconFontName": "Ticket",
+      "properties": {
+        "title": "Open IT Helpdesk Tickets by Priority",
+        "useMockData": true,
+        "dataverseOrgUrl": "",
+        "maxItems": 20
+      }
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "$connections": {
+      "defaultValue": {},
+      "type": "Object"
+    },
+    "$authentication": {
+      "defaultValue": {},
+      "type": "Object"
+    }
+  },
+  "triggers": {
+    "Recurrence_Every_15_Minutes": {
+      "recurrence": {
+        "frequency": "Minute",
+        "interval": 15
+      },
+      "type": "Recurrence"
+    }
+  },
+  "actions": {
+    "Scope_Try": {
+      "type": "Scope",
+      "actions": {
+        "List_Unpicked_High_Priority_Tickets": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "host": {
+              "connectionName": "shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "entityName": "cr_helpdesktickets",
+              "$filter": "@concat('(cr_priority eq 3 or cr_priority eq 4) and cr_status eq 1 and cr_escalationlevel eq 0 and createdon lt ', addMinutes(utcNow(), -30))"
+            }
+          },
+          "runAfter": {},
+          "retryPolicy": {
+            "type": "exponential",
+            "count": 3,
+            "interval": "PT10S"
+          }
+        },
+        "Apply_to_each_Ticket": {
+          "type": "Foreach",
+          "foreach": "@outputs('List_Unpicked_High_Priority_Tickets')?['body/value']",
+          "actions": {
+            "Update_Escalation_Level": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "host": {
+                  "connectionName": "shared_commondataserviceforapps",
+                  "operationId": "UpdateRecord",
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+                },
+                "parameters": {
+                  "entityName": "cr_helpdesktickets",
+                  "recordId": "@items('Apply_to_each_Ticket')?['cr_helpdeskticketid']",
+                  "item/cr_escalationlevel": 1
+                }
+              },
+              "runAfter": {}
+            }
+          },
+          "runAfter": {
+            "List_Unpicked_High_Priority_Tickets": ["Succeeded"]
+          }
+        }
+      },
+      "runAfter": {}
+    },
+    "Scope_Catch": {
+      "type": "Scope",
+      "actions": {
+        "Log_Flow_Failure": {
+          "type": "Workflow",
+          "inputs": {
+            "host": {
+              "workflow": {
+                "id": "HELPDESK-Central-Error-Logger"
+              }
+            },
+            "body": {
+              "flowName": "@workflow()?['tags']?['flowDisplayName']",
+              "flowRunId": "@workflow()?['run']?['name']",
+              "severity": 3,
+              "scopeResultJson": "@string(result('Scope_Try'))"
+            }
+          },
+          "runAfter": {}
+        },
+        "Terminate_Failed": {
+          "type": "Terminate",
+          "inputs": {
+            "runStatus": "Failed",
+            "runError": {
+              "code": "EscalationFlowError",
+              "message": "SLA Escalation Monitor failed; diagnostic payload written to cr_flowexecutionlog."
+            }
+          },
+          "runAfter": {
+            "Log_Flow_Failure": ["Succeeded", "Failed"]
+          }
+        }
+      },
+      "runAfter": {
+        "Scope_Try": ["Failed", "Skipped", "TimedOut"]
+      }
+    }
+  }
+}

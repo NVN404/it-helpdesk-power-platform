@@ -1,0 +1,5 @@
+cr_name,cr_email,cr_tier,cr_maxactivetickets,cr_isavailable
+Vikram Menon,vikram.menon@example.onmicrosoft.com,L2,10,Yes
+Priya Nair,priya.nair@example.onmicrosoft.com,L3,8,Yes
+Arjun Verma,arjun.verma@example.onmicrosoft.com,L1,12,Yes
+Neha Kapoor,neha.kapoor@example.onmicrosoft.com,L2,10,No

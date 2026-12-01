@@ -1,0 +1,69 @@
+name: Power Platform ALM & Connector CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  test-custom-connector-api:
+    name: Test Custom Connector API & Simulator
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Run Custom Connector API tests
+        run: |
+          cd connector/api
+          npm test
+      - name: Run Power Platform Simulator tests
+        run: |
+          cd simulator
+          npm test
+
+  pack-and-validate-solution:
+    name: Pack & Run Power Platform Solution Checker
+    runs-on: ubuntu-latest
+    needs: test-custom-connector-api
+    if: ${{ vars.PP_DEV_URL != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pack Unmanaged & Managed Solutions
+        uses: microsoft/powerplatform-actions/pack-solution@v1
+        with:
+          solution-folder: alm/solution
+          solution-file: out/AnoviaITHelpdesk_managed.zip
+          solution-type: Managed
+
+      - name: Run Solution Checker
+        uses: microsoft/powerplatform-actions/checker@v1
+        with:
+          environment-url: ${{ vars.PP_DEV_URL }}
+          app-id: ${{ secrets.PP_APP_ID }}
+          client-secret: ${{ secrets.PP_CLIENT_SECRET }}
+          tenant-id: ${{ secrets.PP_TENANT_ID }}
+          files-to-scan: out/AnoviaITHelpdesk_managed.zip
+
+  deploy-to-test:
+    name: Deploy Managed Solution to Test
+    runs-on: ubuntu-latest
+    needs: pack-and-validate-solution
+    if: github.ref == 'refs/heads/main' && vars.PP_TEST_URL != ''
+    environment: Test
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import Managed Solution to Test
+        uses: microsoft/powerplatform-actions/import-solution@v1
+        with:
+          environment-url: ${{ vars.PP_TEST_URL }}
+          app-id: ${{ secrets.PP_APP_ID }}
+          client-secret: ${{ secrets.PP_CLIENT_SECRET }}
+          tenant-id: ${{ secrets.PP_TENANT_ID }}
+          solution-file: out/AnoviaITHelpdesk_managed.zip
+          deployment-settings-file: alm/deployment-settings/test.settings.json
+          publish-changes: true

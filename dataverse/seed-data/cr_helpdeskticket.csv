@@ -1,0 +1,5 @@
+cr_ticketnumber,cr_title,cr_description,cr_category_name,cr_priority,cr_status,cr_assignedagent_name,cr_approvalstatus,cr_assettag
+INC-00101,Request Power BI Pro + Azure DevOps license,Need license for sprint reporting and Power BI workspace publishing.,Software Access,High,Pending Approval,Vikram Menon,Pending,AST-1002
+INC-00102,Core VPN gateway TLS handshake failure,Multiple remote agents unable to authenticate to APAC VPN gateway.,Network & VPN,Critical,In Progress,Priya Nair,Not Required,AST-1001
+INC-00103,ThinkPad USB-C dock intermittent display drop,External monitor disconnects every 15 minutes during Teams calls.,Hardware & Devices,Medium,Assigned,Arjun Verma,Not Required,AST-1003
+INC-00104,Add shared mailbox alias for billing support,Please add apac-billing@company.com alias to shared support mailbox.,Microsoft 365 & Teams,Low,New,,Not Required,

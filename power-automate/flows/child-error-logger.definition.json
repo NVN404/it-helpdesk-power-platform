@@ -1,0 +1,93 @@
+{
+  "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "$connections": {
+      "defaultValue": {},
+      "type": "Object"
+    },
+    "$authentication": {
+      "defaultValue": {},
+      "type": "Object"
+    }
+  },
+  "triggers": {
+    "manual": {
+      "type": "Request",
+      "kind": "Button",
+      "inputs": {
+        "schema": {
+          "type": "object",
+          "properties": {
+            "flowName": { "type": "string" },
+            "flowRunId": { "type": "string" },
+            "ticketId": { "type": "string" },
+            "severity": { "type": "integer" },
+            "scopeResultJson": { "type": "string" }
+          },
+          "required": ["flowName", "flowRunId", "severity", "scopeResultJson"]
+        }
+      }
+    }
+  },
+  "actions": {
+    "Filter_Failed_Actions": {
+      "type": "Query",
+      "inputs": {
+        "from": "@json(triggerBody()?['scopeResultJson'])",
+        "where": "@or(equals(item()?['status'], 'Failed'), equals(item()?['status'], 'TimedOut'))"
+      },
+      "runAfter": {}
+    },
+    "Compose_Error_Details": {
+      "type": "Compose",
+      "inputs": {
+        "failedAction": "@coalesce(first(body('Filter_Failed_Actions'))?['name'], 'AuditEvent')",
+        "errorMessage": "@coalesce(first(body('Filter_Failed_Actions'))?['error']?['message'], triggerBody()?['scopeResultJson'])"
+      },
+      "runAfter": {
+        "Filter_Failed_Actions": ["Succeeded"]
+      }
+    },
+    "Add_Flow_Execution_Log_Row": {
+      "type": "OpenApiConnection",
+      "inputs": {
+        "host": {
+          "connectionName": "shared_commondataserviceforapps",
+          "operationId": "CreateRecord",
+          "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
+        },
+        "parameters": {
+          "entityName": "cr_flowexecutionlogs",
+          "item/cr_flowname": "@triggerBody()?['flowName']",
+          "item/cr_flowrunid": "@triggerBody()?['flowRunId']",
+          "item/cr_severity": "@triggerBody()?['severity']",
+          "item/cr_failedaction": "@outputs('Compose_Error_Details')?['failedAction']",
+          "item/cr_errormessage": "@outputs('Compose_Error_Details')?['errorMessage']",
+          "item/cr_loggedat": "@utcNow()"
+        }
+      },
+      "runAfter": {
+        "Compose_Error_Details": ["Succeeded"]
+      },
+      "retryPolicy": {
+        "type": "exponential",
+        "count": 3,
+        "interval": "PT10S"
+      }
+    },
+    "Respond_to_Calling_Flow": {
+      "type": "Response",
+      "kind": "Http",
+      "inputs": {
+        "statusCode": 200,
+        "body": {
+          "logged": true
+        }
+      },
+      "runAfter": {
+        "Add_Flow_Execution_Log_Row": ["Succeeded"]
+      }
+    }
+  }
+}

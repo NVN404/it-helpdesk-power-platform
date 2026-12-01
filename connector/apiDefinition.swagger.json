@@ -1,0 +1,149 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "IT Helpdesk Enrichment & CMDB API",
+    "description": "Custom Connector for calculating ticket SLAs, determining support-tier routing, and verifying CMDB device/software entitlements.",
+    "version": "1.0.0"
+  },
+  "host": "helpdesk-enrichment-api.azurewebsites.net",
+  "basePath": "/api/v1",
+  "schemes": ["https"],
+  "consumes": ["application/json"],
+  "produces": ["application/json"],
+  "securityDefinitions": {
+    "api_key": {
+      "type": "apiKey",
+      "in": "header",
+      "name": "x-api-key"
+    }
+  },
+  "security": [
+    {
+      "api_key": []
+    }
+  ],
+  "paths": {
+    "/tickets/enrich": {
+      "post": {
+        "operationId": "EnrichTicket",
+        "summary": "Enrich ticket with SLA and routing",
+        "description": "Calculates deterministic SLA due timestamps, recommends support group and tier, and attaches CMDB asset metadata if an asset tag is provided.",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "required": true,
+            "schema": {
+              "$ref": "#/definitions/EnrichTicketRequest"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Enriched ticket metadata",
+            "schema": {
+              "$ref": "#/definitions/EnrichTicketResponse"
+            }
+          },
+          "400": {
+            "description": "Invalid payload"
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        }
+      }
+    },
+    "/assets/{assetTag}": {
+      "get": {
+        "operationId": "GetAssetByTag",
+        "summary": "Get CMDB asset by tag",
+        "description": "Retrieves hardware model, warranty status, and entitled software for an employee device asset tag.",
+        "parameters": [
+          {
+            "name": "assetTag",
+            "in": "path",
+            "type": "string",
+            "required": true,
+            "x-ms-summary": "Asset Tag"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Asset record",
+            "schema": {
+              "$ref": "#/definitions/AssetRecord"
+            }
+          },
+          "404": {
+            "description": "Asset not found"
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "EnrichTicketRequest": {
+      "type": "object",
+      "required": ["ticketNumber", "title", "category", "priority"],
+      "properties": {
+        "ticketNumber": {
+          "type": "string",
+          "x-ms-summary": "Ticket Number",
+          "example": "INC-00101"
+        },
+        "title": {
+          "type": "string",
+          "x-ms-summary": "Ticket Title"
+        },
+        "category": {
+          "type": "string",
+          "x-ms-summary": "Category Name"
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["Low", "Medium", "High", "Critical"],
+          "x-ms-summary": "Priority"
+        },
+        "assetTag": {
+          "type": "string",
+          "x-ms-summary": "Asset Tag (optional)"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "x-ms-summary": "Created Timestamp (ISO-8601)"
+        }
+      }
+    },
+    "EnrichTicketResponse": {
+      "type": "object",
+      "properties": {
+        "ticketNumber": { "type": "string" },
+        "slaHours": { "type": "integer" },
+        "slaDueAt": { "type": "string", "format": "date-time" },
+        "escalationThresholdMinutes": { "type": "integer" },
+        "supportGroup": { "type": "string" },
+        "recommendedTier": { "type": "string" },
+        "requiresApproval": { "type": "boolean" },
+        "autoAssignRequired": { "type": "boolean" },
+        "assetFound": { "type": "boolean" },
+        "assetDetails": { "$ref": "#/definitions/AssetRecord" }
+      }
+    },
+    "AssetRecord": {
+      "type": "object",
+      "properties": {
+        "assetTag": { "type": "string" },
+        "model": { "type": "string" },
+        "os": { "type": "string" },
+        "assignedDepartment": { "type": "string" },
+        "warrantyStatus": { "type": "string" },
+        "entitledSoftware": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    }
+  }
+}

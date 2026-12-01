@@ -1,0 +1,46 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "anovia-helpdesk-spfx-client-side-solution",
+    "id": "a7c8b420-8e4c-4c88-b310-1a9f9c5d2001",
+    "version": "1.0.0.0",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "developer": {
+      "name": "IT Helpdesk Engineering",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.19.0"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "Open IT Helpdesk Tickets grouped by priority for SharePoint Online and Microsoft Teams."
+      },
+      "longDescription": {
+        "default": "Displays live open IT Helpdesk tickets from Dataverse or SharePoint Lists grouped by Critical, High, Medium, and Low priorities with SLA countdowns."
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "anovia-helpdesk-spfx Feature",
+        "description": "Provisions the Open Tickets by Priority web part.",
+        "id": "b8d9c531-9f5d-4d99-c421-2b0a0d6e3002",
+        "version": "1.0.0.0"
+      }
+    ],
+    "webApiPermissionRequests": [
+      {
+        "resource": "Microsoft Graph",
+        "scope": "User.Read"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/anovia-helpdesk-spfx.sppkg"
+  }
+}

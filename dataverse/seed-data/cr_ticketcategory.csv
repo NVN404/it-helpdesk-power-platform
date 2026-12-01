@@ -1,0 +1,6 @@
+cr_name,cr_defaultsla_hours,cr_requiresapproval,cr_supportgroup,cr_isactive
+Software Access,24,Yes,Identity & Access Management,Yes
+Hardware & Devices,48,No,Workplace Endpoint Engineering,Yes
+Network & VPN,8,No,Telecom & Network Operations,Yes
+Microsoft 365 & Teams,24,No,M365 Collaboration Support,Yes
+Security Incident,2,No,SecOps Incident Response,Yes

@@ -1,0 +1,15 @@
+{
+  "name": "helpdesk-enrichment-api",
+  "version": "1.0.0",
+  "description": "IT Helpdesk SLA calculation, routing, and asset entitlement REST API for Power Platform Custom Connector",
+  "type": "module",
+  "main": "src/server.mjs",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "license": "MIT"
+}

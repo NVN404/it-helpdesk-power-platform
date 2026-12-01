@@ -1,0 +1,15 @@
+{
+  "name": "helpdesk-power-platform-simulator",
+  "version": "1.0.0",
+  "description": "Local interactive workbench simulating Dataverse RBAC, Business Rules, Power Automate flows, Custom Connector, and SPFx web part",
+  "type": "module",
+  "main": "src/server.mjs",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "license": "MIT"
+}

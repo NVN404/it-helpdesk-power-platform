@@ -1,0 +1,23 @@
+{
+  "properties": {
+    "connectionParameters": {
+      "api_key": {
+        "type": "securestring",
+        "uiDefinition": {
+          "displayName": "Helpdesk API Key",
+          "description": "The x-api-key credential configured on the Helpdesk Enrichment REST API.",
+          "tooltip": "Provide your x-api-key value",
+          "constraints": {
+            "tabIndex": 2,
+            "clearText": false,
+            "required": "true"
+          }
+        }
+      }
+    },
+    "iconBrandColor": "#0F6CBD",
+    "capabilities": [],
+    "publisher": "Anovia Portfolio Builder",
+    "stackOwner": "IT Helpdesk Engineering"
+  }
+}

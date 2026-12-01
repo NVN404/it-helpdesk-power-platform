@@ -1,0 +1,26 @@
+{
+  "EnvironmentVariables": [
+    {
+      "SchemaName": "anv_ApiBaseUrl",
+      "Value": "https://helpdesk-enrichment-api.azurewebsites.net/api/v1"
+    },
+    {
+      "SchemaName": "anv_ApprovalManagerEmail",
+      "Value": "it-approvals@yourdomain.onmicrosoft.com"
+    },
+    {
+      "SchemaName": "anv_EscalationManagerEmail",
+      "Value": "helpdesk-manager@yourdomain.onmicrosoft.com"
+    },
+    {
+      "SchemaName": "anv_HelpdeskTeamsChannelId",
+      "Value": "19:prod-channel-id@thread.tacv2"
+    }
+  ],
+  "ConnectionReferences": [
+    { "LogicalName": "cr_conref_dataverse", "ConnectionId": "${{ secrets.PROD_CONN_DATAVERSE }}", "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps" },
+    { "LogicalName": "cr_conref_teams", "ConnectionId": "${{ secrets.PROD_CONN_TEAMS }}", "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_teams" },
+    { "LogicalName": "cr_conref_outlook", "ConnectionId": "${{ secrets.PROD_CONN_OUTLOOK }}", "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_office365" },
+    { "LogicalName": "cr_conref_approvals", "ConnectionId": "${{ secrets.PROD_CONN_APPROVALS }}", "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_approvals" }
+  ]
+}

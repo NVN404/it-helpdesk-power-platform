@@ -1,0 +1,149 @@
+.dashboard {
+  font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  background: #ffffff;
+  border: 1px solid #e1dfdd;
+  border-radius: 8px;
+  padding: 20px;
+  color: #201f1e;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.subtitle {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: #605e5c;
+}
+
+.summaryGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.card {
+  border: 1px solid #edebe9;
+  border-left-width: 4px;
+  border-radius: 6px;
+  padding: 12px;
+  cursor: pointer;
+  background: #faf9f8;
+  text-align: left;
+  transition: box-shadow 0.15s ease;
+
+  &:hover {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  }
+}
+
+.cardActive {
+  background: #eff6fc;
+  border-color: #0078d4;
+}
+
+.critical {
+  border-left-color: #a4262c;
+}
+
+.high {
+  border-left-color: #ca5010;
+}
+
+.medium {
+  border-left-color: #0078d4;
+}
+
+.low {
+  border-left-color: #107c10;
+}
+
+.cardLabel {
+  font-size: 12px;
+  font-weight: 600;
+  color: #605e5c;
+  text-transform: uppercase;
+}
+
+.cardCount {
+  font-size: 26px;
+  font-weight: 700;
+  margin: 4px 0;
+}
+
+.cardMeta {
+  font-size: 11px;
+  color: #a4262c;
+  min-height: 16px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+
+  th {
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 2px solid #edebe9;
+    color: #605e5c;
+    font-weight: 600;
+  }
+
+  td {
+    padding: 10px;
+    border-bottom: 1px solid #f3f2f1;
+    vertical-align: middle;
+  }
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.badgeCritical {
+  background: #fde7e9;
+  color: #a4262c;
+}
+
+.badgeHigh {
+  background: #fff4ce;
+  color: #8a3707;
+}
+
+.badgeMedium {
+  background: #deecf9;
+  color: #004578;
+}
+
+.badgeLow {
+  background: #dff6dd;
+  color: #107c10;
+}
+
+.slaBreached {
+  color: #a4262c;
+  font-weight: 600;
+}
+
+.unassignedWarn {
+  color: #ca5010;
+  font-weight: 600;
+}

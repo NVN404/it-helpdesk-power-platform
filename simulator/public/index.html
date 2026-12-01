@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Anovia IT Helpdesk — Power Platform & SPFx Interactive Workbench</title>
+  <title>Enterprise IT Helpdesk & SLA Operations Portal</title>
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
   <header class="topbar">
     <div>
-      <h1>IT Helpdesk &amp; SLA Platform — Interactive Simulator</h1>
-      <p>Mimics Dataverse RBAC &amp; Business Rules · Canvas App · Power Automate · Custom Connector · SPFx Web Part</p>
+      <h1>Enterprise IT Helpdesk &amp; SLA Platform</h1>
+      <p>Dataverse RBAC &amp; Business Rules · Canvas App · Power Automate · Custom Connector · SPFx Web Part</p>
     </div>
     <div class="role-box">
       <label for="roleSelect">Dataverse Security Role:</label>
@@ -26,7 +26,7 @@
     <button class="tab active" data-tab="canvas">1. Canvas App (Portal &amp; Queue)</button>
     <button class="tab" data-tab="automate">2. Power Automate (Approvals, SLA &amp; Logs)</button>
     <button class="tab" data-tab="spfx">3. SPFx Web Part (Open Tickets by Priority)</button>
-    <button class="tab" data-tab="mda">4. Model-Driven BPF &amp; Interview Prep</button>
+    <button class="tab" data-tab="mda">4. Model-Driven Operations Hub (BPF)</button>
   </nav>
 
   <div id="toast" class="toast hidden"></div>
@@ -126,7 +126,7 @@
       </div>
     </section>
 
-    <!-- TAB 4: MODEL-DRIVEN BPF & INTERVIEW PREP -->
+    <!-- TAB 4: MODEL-DRIVEN OPERATIONS HUB (BPF) -->
     <section id="tab-mda" class="panel hidden">
       <div class="card" style="margin-bottom:16px;">
         <h2>Model-Driven App — 4-Stage Business Process Flow (<code>bpf_ticketlifecycle</code>)</h2>
@@ -137,23 +137,23 @@
       </div>
 
       <div class="card">
-        <h2>Anovia Interview Cheat Sheet — Explain How It Works</h2>
+        <h2>Operations Governance &amp; SLA Policy Matrix</h2>
         <div class="qa-grid">
           <div class="qa-item">
-            <h4>1. Canvas vs Model-Driven App</h4>
-            <p><strong>Canvas App</strong> gives employees &amp; L1 agents a responsive self-service portal with a reusable <em>Component Library</em>. <strong>Model-Driven App</strong> gives IT managers structured views and a 4-stage <em>Business Process Flow</em> over the same Dataverse tables.</p>
+            <h4>SLA Targets by Priority</h4>
+            <p><strong>Critical:</strong> 2h (L3 SecOps/NetOps) · <strong>High:</strong> 4h (L2 Engineering) · <strong>Medium:</strong> 24h (L1 Desk) · <strong>Low:</strong> 72h. Auto-escalation triggers at 30 mins if unpicked.</p>
           </div>
           <div class="qa-item">
-            <h4>2. Entity-Scoped Dataverse Business Rule</h4>
-            <p>Enforces <em>"High/Critical tickets require an Assigned Agent"</em> at the Dataverse Entity level—so Canvas Apps, Model-Driven forms, Power Automate, and API calls cannot bypass it.</p>
+            <h4>Active Dataverse Business Rules</h4>
+            <p><strong>Rule 1 (Entity Scope):</strong> High &amp; Critical tickets cannot leave <code>New</code> status without an Assigned Agent. <strong>Rule 2:</strong> Resolution Notes required before closing.</p>
           </div>
           <div class="qa-item">
-            <h4>3. Power Automate Reliability (Try/Catch + Child Flow)</h4>
-            <p>Connector calls use 3x exponential retries. <code>Scope_Catch</code> triggers on <code>Failed / TimedOut / Skipped</code>, extracts errors with <code>result('Scope_Try')</code>, and invokes a reusable <em>Child Flow</em> to log into <code>cr_flowexecutionlog</code>.</p>
+            <h4>Automation Reliability &amp; Logging</h4>
+            <p>All connector actions enforce 3x exponential retries (<code>PT10S</code>). Unhandled exceptions route via <code>Scope_Catch</code> into the central <code>cr_flowexecutionlog</code> table.</p>
           </div>
           <div class="qa-item">
-            <h4>4. Custom Connector + SPFx + ALM</h4>
-            <p>An OpenAPI 2.0 Custom Connector calls our Node.js SLA &amp; CMDB API. The SPFx React/TS web part surfaces open tickets on SharePoint via <code>AadHttpClient</code> &amp; MS Graph. GitHub Actions promotes Managed solutions across Dev → Test → Prod.</p>
+            <h4>RBAC &amp; DLP Governance</h4>
+            <p><strong>Employee:</strong> User-scoped read/create. <strong>Agent:</strong> Business Unit queue triage. <strong>Manager:</strong> Org-wide approvals &amp; audit logs. Business DLP isolates Dataverse &amp; CMDB API.</p>
           </div>
         </div>
       </div>

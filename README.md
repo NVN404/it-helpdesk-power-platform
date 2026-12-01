@@ -24,6 +24,22 @@ Read the full architecture breakdown in [docs/ARCHITECTURE.md](./docs/ARCHITECTU
 
 ---
 
+## Live Preview (Interactive Workbench)
+
+### 1. Canvas App — Employee Intake, Custom Connector CMDB Enrichment & Agent Triage
+![Canvas App Portal and Queue](./docs/screenshots/tab1-canvas-app.png)
+
+### 2. Power Automate — Approvals, SLA Escalation Sweep & Flow Execution Logs (`cr_flowexecutionlog`)
+![Power Automate Approvals and Logs](./docs/screenshots/tab2-power-automate.png)
+
+### 3. SPFx Web Part (React + TypeScript) — Open Tickets by Priority
+![SPFx Web Part Open Tickets by Priority](./docs/screenshots/tab3-spfx-webpart.png)
+
+### 4. Model-Driven App — 4-Stage Business Process Flow (`bpf_ticketlifecycle`)
+![Model-Driven Business Process Flow](./docs/screenshots/tab4-model-driven-bpf.png)
+
+---
+
 ## What Is Included in This Repository
 
 | Capability | Implementation | Location |
